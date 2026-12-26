@@ -79,7 +79,7 @@ pre { margin: 0 0 10px; padding: 14px; max-height: 340px; overflow: auto; border
 
 @media (max-width: 960px) {
   .top { padding: 10px 16px; flex-wrap: wrap; } .top h1 { font-size: 16px; } .top__name img { height: 22px; }
-  .top__do { width: 100%; flex-wrap: nowrap; gap: 6px; } .top__do .btn { flex: 1 1 auto; padding-inline: 8px; font-size: 14px; white-space: nowrap; }
+  .top__do { display: grid; grid-template-columns: 1fr 1fr; width: 100%; gap: 6px; } .top__do .btn { flex: 1 1 auto; padding-inline: 8px; font-size: 14px; white-space: nowrap; }
   .work { display: block; }
   .view { z-index: 5; padding: 8px 0 0; border-bottom: 1px solid var(--line); background: var(--white); } .view__frame { border-radius: 0; border-inline: 0; } #scene { height: min(var(--tall, 440px), 31dvh); }
   .view__bar { margin-top: 6px; padding-inline: 16px; gap: 8px; flex-wrap: nowrap; } .view__now { flex: 1 1 auto; font-size: 14px; min-width: 0; } .view .pick { display: none; }

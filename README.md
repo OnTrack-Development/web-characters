@@ -6,6 +6,8 @@ Cartoon people, animals and scenes for any web page. One JavaScript file, no lib
 
 **[Try the generator](https://ontrack-development.github.io/web-characters/)** · [Example](https://ontrack-development.github.io/web-characters/example.html) · [بالعربي](#بالعربي)
 
+**Open to everyone.** Fork it, change it and use it in your own work, no need to ask. Ideas and changes are welcome here too: see [Join in](#join-in).
+
 ## What is in it
 
 - 28 named characters in three groups (our crew, translation, jobs and services), and random people made from a number
@@ -70,6 +72,12 @@ Open the [generator](https://ontrack-development.github.io/web-characters/), or 
 | `guide.html` | The full guide, in Arabic |
 | `fonts`, `fonts.css`, `logo.svg` | Used by the pages above, not by the scene |
 
+## Join in
+
+- **Make it yours:** fork it, build on it, use it in any project, free or paid.
+- **Have an idea?** [Tell us](https://github.com/OnTrack-Development/web-characters/issues/new?template=idea.yml), in Arabic or English. You do not need to write code.
+- **Made something?** Open a pull request with it: a character, a scene, a fix, another language. [CONTRIBUTING.md](CONTRIBUTING.md) says where everything is.
+
 ## License
 
 [MIT](LICENSE): free to use, change and sell with, for anyone. Keep the licence line inside `characters.js`.
@@ -89,6 +97,12 @@ The Cairo and Geist fonts have their own licence, the SIL Open Font License ([Ca
 3. دوس «خد الكود»، وارفع `characters.js` جنب صفحتك، والصق الكود في مكانه.
 
 كل الإعدادات والسيناريوهات والشخصيات مشروحة في `guide.html`.
+
+**المشروع مفتوح لأي حد:**
+
+- اعمل له فورك وخده وطوّره واشتغل بيه عادي، من غير ما تستأذن.
+- عندك فكرة؟ [اعرضها هنا](https://github.com/OnTrack-Development/web-characters/issues/new?template=idea.yml)، ومش لازم تكون مبرمج.
+- عملت شخصية أو سيناريو أو صلّحت حاجة؟ ابعتها Pull Request، والتفاصيل في [CONTRIBUTING.md](CONTRIBUTING.md#بالعربي).
 
 **الترخيص:** MIT، يعني مجاني لأي حد، يستخدمه ويعدّل فيه ويحطّه في شغل بفلوس. سيب بس سطر الترخيص جوّه `characters.js`. الخطوط ليها رخصة OFL، واسم OnTrack وشعارها مش داخلين في الترخيص.
 

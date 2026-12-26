@@ -1,0 +1,19 @@
+name: فكرة · An idea
+description: شخصية، سيناريو، أو أي حاجة نفسك تشوفها. A character, a scene, or anything you would like to see.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: فكرتك إيه؟ · What is your idea?
+      description: بالعربي أو بالإنجليزي. Arabic or English.
+    validations:
+      required: true
+  - type: dropdown
+    id: help
+    attributes:
+      label: تحب تنفّذها بنفسك؟ · Would you like to make it yourself?
+      options:
+        - أيوه · Yes
+        - لأ، فكرة بس · No, just the idea
+        - محتاج مساعدة · With some help

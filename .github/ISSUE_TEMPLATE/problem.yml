@@ -1,0 +1,16 @@
+name: مشكلة · A problem
+description: حاجة مش شغّالة أو شكلها غلط. Something does not work or looks wrong.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: إيه اللي حصل؟ · What happened?
+      description: لو تقدر، حط لينك المشهد من زرار «انسخ لينك المشهد» أو صورة. If you can, add the scene link from the generator, or a picture.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: الجهاز والمتصفح · Device and browser
+      placeholder: iPhone, Safari
