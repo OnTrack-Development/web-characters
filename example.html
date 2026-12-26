@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مثال: المشهد جوّه صفحة عادية</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="fonts.css">
+<style>
+  body { max-width: 960px; margin: 0 auto; padding: 32px 20px 64px; font: 400 17px/1.8 "Geist", "Cairo", sans-serif; color: #0a0a0a; }
+  h1 { margin: 0 0 8px; font-size: 30px; line-height: 1.4; } h2 { margin: 48px 0 8px; font-size: 22px; } p { margin: 0 0 16px; }
+  .scene { border-radius: 14px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; } button { min-height: 44px; padding: 6px 16px; border: 1px solid #8f8a89; border-radius: 10px; background: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+</style>
+</head>
+<body>
+<h1>مكتب ترجمة</h1>
+<p>المشهد ده محطوط بسطر واحد فيه الإعدادات، من غير أي سكربت جوّه الصفحة.</p>
+<div class="scene" style="height: 380px" data-characters='{"lang":"ar","people":["translator","reviewer","certifier","client","tourist"],"animals":{"cat":1},"scenes":["papers","tourist","literal","letters"],"place":"office"}'></div>
+
+<h2>مشهد تاني، وزراير بتغيّره وهو شغّال</h2>
+<p>الزراير بتضيف وتغيّر من غير ما المشهد يبدأ من الأول.</p>
+<div class="scene" id="live" style="height: 380px"></div>
+<div class="row"><button id="more">ضيف واحد</button><button id="cat">ضيف قطة</button><button id="night">خليها ليل</button><button id="party">حفلة</button></div>
+
+<script src="characters.js"></script>
+<script>
+  const live = Characters.mount("#live", { people: ["abdo", "mosaad", "fawzy"], scenes: ["walk", "chat"], place: "garden" });
+  let seed = 1, cats = 0, dark = false;
+  document.getElementById("more").onclick = () => live.update({ people: [...live.settings.people, { role: "random", seed: seed++ }] });
+  document.getElementById("cat").onclick = () => live.update({ animals: { cat: ++cats } });
+  document.getElementById("night").onclick = (e) => { dark = !dark; live.update({ place: dark ? "night" : "garden" }); e.target.textContent = dark ? "خليها نهار" : "خليها ليل"; };
+  document.getElementById("party").onclick = () => live.play("party");
+</script>
+</body>
+</html>

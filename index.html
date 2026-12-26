@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مولّد الشخصيات والمشاهد</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="generator.css">
+</head>
+<body>
+<header class="top">
+  <div class="top__name"><img src="logo.svg" alt="OnTrack" width="112" height="28"><h1>مولّد الشخصيات والمشاهد</h1></div>
+  <nav class="top__do" aria-label="حفظ وإرسال">
+    <button type="button" class="btn" data-do="link">انسخ لينك المشهد</button>
+    <button type="button" class="btn btn--main" data-do="code">خد الكود</button>
+    <a class="btn btn--text" href="guide.html">طريقة الاستخدام</a>
+  </nav>
+</header>
+<main class="work">
+  <section class="view" aria-label="المشهد">
+    <div class="view__frame" id="frame"><div id="scene"></div></div>
+    <div class="view__bar">
+      <p id="now" class="view__now" role="status"></p>
+      <button type="button" class="btn btn--small" data-do="next">المشهد اللي بعده</button>
+      <div class="pick" role="group" aria-label="عرض المشهد">
+        <button type="button" data-width="full">كمبيوتر</button><button type="button" data-width="phone">موبايل</button>
+      </div>
+    </div>
+    <div class="cast" id="cast" aria-label="اللي في المشهد"></div>
+  </section>
+  <section class="panel" aria-label="الإعدادات">
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="panel__in" id="panel" role="tabpanel" tabindex="-1"></div>
+  </section>
+</main>
+<p class="note" id="note" role="status" hidden><span></span><button type="button" hidden>تراجع</button></p>
+<noscript><p class="note">الصفحة دي محتاجة JavaScript شغّال في المتصفح.</p></noscript>
+<script src="characters.js"></script>
+<script src="generator.js"></script>
+</body>
+</html>

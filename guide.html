@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>طريقة استخدام الشخصيات</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="fonts.css">
+<style>
+  body { max-width: 860px; margin: 0 auto; padding: 32px 20px 80px; font: 400 17px/1.85 "Geist", "Cairo", sans-serif; color: #0a0a0a; }
+  a { color: #7a0c11; font-weight: 600; } h1 { margin: 20px 0 8px; font-size: 32px; line-height: 1.4; } h2 { margin: 48px 0 8px; font-size: 23px; } h3 { margin: 24px 0 4px; font-size: 18px; } p, ul, ol { margin: 0 0 14px; } li { margin-bottom: 6px; }
+  code { padding: 1px 6px; border-radius: 6px; background: #f7f4f3; font: 400 14px/1.6 ui-monospace, Consolas, monospace; direction: ltr; unicode-bidi: isolate; } pre { margin: 0 0 18px; padding: 16px; overflow-x: auto; border-radius: 12px; background: #f7f4f3; direction: ltr; text-align: left; } pre code { padding: 0; background: none; }
+  .wide { overflow-x: auto; margin-bottom: 18px; } table { width: 100%; border-collapse: collapse; font-size: 15px; } th, td { padding: 9px 10px; border-bottom: 1px solid #d4d0cf; text-align: start; vertical-align: top; } th { white-space: nowrap; }
+  .faces { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 12px 6px; margin: 12px 0 20px; } .faces div { text-align: center; font-size: 14px; line-height: 1.5; --out: #140304; } .faces svg { display: block; height: 78px; margin: 0 auto 4px; overflow: visible; } .faces .hurt { opacity: 0; } .faces code { display: inline-block; font-size: 12px; }
+</style>
+</head>
+<body>
+<p><a href="index.html">ارجع للمولّد</a></p>
+<h1>طريقة استخدام الشخصيات</h1>
+<p>ملف واحد اسمه <code>characters.js</code> فيه الرسومات والحركة والكلام. مش محتاج أي مكتبة ولا إنترنت، وشغّال في أي صفحة HTML أو PHP.</p>
+
+<h2>أول مرة</h2>
+<ol>
+  <li>فك الفولدر على الجهاز، وافتح <code>index.html</code> بدوستين.</li>
+  <li>اختار الشخصيات والسيناريو والشكل. المشهد بيتغيّر قدامك وهو شغّال.</li>
+  <li>دوس «خد الكود» وانسخه.</li>
+  <li>ارفع <code>characters.js</code> على موقعك جنب الصفحة، والصق الكود في المكان اللي عاوز المشهد فيه.</li>
+</ol>
+
+<h2>اللي في الفولدر</h2>
+<div class="wide"><table>
+  <tr><th>characters.js</th><td>ده بس اللي بيترفع على الموقع.</td></tr>
+  <tr><th>index.html, generator.js, generator.css</th><td>صفحة المولّد. للشغل عندك، مش للموقع.</td></tr>
+  <tr><th>example.html</th><td>مشهدين جوّه صفحة عادية، تتعلّم منهم وتنسخ.</td></tr>
+  <tr><th>guide.html</th><td>الصفحة دي.</td></tr>
+  <tr><th>fonts, fonts.css, logo.svg</th><td>خطوط وشعار صفحة المولّد. المشهد نفسه بياخد خط موقعك.</td></tr>
+</table></div>
+
+<h2>الكود</h2>
+<pre><code>&lt;div id="scene" style="height: 420px"&gt;&lt;/div&gt;
+&lt;script src="characters.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  Characters.mount("#scene", {
+    lang: "ar",
+    people: ["translator", "reviewer", { role: "client", name: "أستاذ سامي", shirt: "#c81d24" }],
+    animals: { cat: 2, alien: 1 },
+    scenes: ["papers", "tourist", "chat"],
+    place: "office"
+  });
+&lt;/script&gt;</code></pre>
+<p>لازم المكان يكون له ارتفاع، زي <code>height: 420px</code>. العرض بياخد عرض الصفحة لوحده.</p>
+<p>لو موقعك مانع السكربت جوّه الصفحة (CSP)، حط الإعدادات في الوسم نفسه:</p>
+<pre><code>&lt;div style="height: 420px" data-characters='{"people":["abdo","mosaad"],"scenes":["chat"]}'&gt;&lt;/div&gt;
+&lt;script src="characters.js"&gt;&lt;/script&gt;</code></pre>
+
+<p>ولو الحماية مانعة <code>style</code> جوّه الصفحة كمان، المشهد هيطلع قصير. اكتب الارتفاع في ملف CSS بتاع موقعك بدل الوسم.</p>
+
+<h2>الإعدادات كلها</h2>
+<div class="wide"><table>
+  <tr><th>الاسم</th><th>بيعمل إيه</th><th>لو ما كتبتوش</th></tr>
+  <tr><td><code>people</code></td><td>الناس، لحد 14. اسم الشخصية، أو اسمها وتعديلاتها.</td><td>عبده ومسعد وفوزي</td></tr>
+  <tr><td><code>animals</code></td><td>عدد كل نوع: <span id="kinds"></span>.</td><td>ولا واحد</td></tr>
+  <tr><td><code>scenes</code></td><td>السيناريوهات اللي هتتكرر. الأسماء تحت.</td><td><code>walk</code> و<code>chat</code></td></tr>
+  <tr><td><code>order</code></td><td><code>"shuffle"</code> على مزاجه، <code>"list"</code> بالترتيب.</td><td><code>"shuffle"</code></td></tr>
+  <tr><td><code>place</code></td><td>المكان: <span id="places"></span>.</td><td><code>"street"</code></td></tr>
+  <tr><td><code>colour</code></td><td>لون سادة بدل المكان، زي <code>"#fdf3e7"</code>.</td><td>من غير</td></tr>
+  <tr><td><code>title</code></td><td>عنوان فوق المشهد، وممكن يكسّروه.</td><td>من غير</td></tr>
+  <tr><td><code>lang</code></td><td><code>"ar"</code> أو <code>"en"</code>.</td><td><code>"ar"</code></td></tr>
+  <tr><td><code>size</code>, <code>speed</code></td><td>الحجم من 0.4 لـ 2، والسرعة من 0.25 لـ 3.</td><td><code>1</code></td></tr>
+  <tr><td><code>talk</code>, <code>grab</code>, <code>tools</code></td><td>الكلام، والشيل بالإيد، وزراير الصوت والوقف.</td><td><code>true</code></td></tr>
+  <tr><td><code>sound</code></td><td>الصوت. المتصفح ما بيطلّعوش غير بعد أول دوسة.</td><td><code>false</code></td></tr>
+  <tr><td><code>motion</code></td><td><code>"always"</code> يخلّيهم يتحرّكوا حتى لو الجهاز طالب حركة أقل.</td><td><code>"auto"</code></td></tr>
+  <tr><td><code>script</code></td><td>خطوات السيناريو بتاعك. شرحه تحت.</td><td>فاضي</td></tr>
+</table></div>
+
+<h2>تغيّره وهو شغّال</h2>
+<pre><code>const scene = Characters.mount("#scene", { people: ["abdo"] });
+
+scene.update({ people: ["abdo", "chef"] });   // الشيف يدخل ماشي، وعبده يكمّل اللي بيعمله
+scene.update({ animals: { dog: 2 } });
+scene.play("party");                          // سيناريو معيّن دلوقتي
+scene.pause();
+scene.resume();
+scene.destroy();                              // يشيله من الصفحة خالص</code></pre>
+<p>لو عندك اتنين من نفس الشخصية وبتعدّل واحد منهم، اديهم <code>id</code>، زي <code>{ role: "chef", id: "c1" }</code>، عشان التعديل يروح للشخص الصح.</p>
+
+<h2>سيناريو من عندك</h2>
+<pre><code>Characters.mount("#scene", {
+  people: [{ role: "client", id: "a" }, { role: "translator", id: "b" }],
+  scenes: ["script"],
+  script: [
+    { who: "a", do: "wave", text: "عايز أترجم عقد" },
+    { who: "b", do: "say", text: "كام صفحة؟" },
+    { who: "a", do: "point", text: "الشنطة دي كلها!" },
+    { who: "b", do: "fall" },
+    { who: "all", do: "jump" }
+  ]
+});</code></pre>
+<p><code>who</code> ممكن يكون <code>id</code>، أو اسم شخصية، أو نوع حيوان، أو <code>"all"</code>. و<code>do</code> واحدة من دول:</p>
+<div class="wide"><table id="deeds"></table></div>
+
+<h2>تضيف شخصية أو مجموعة</h2>
+<p>من صفحتك، قبل <code>mount</code>:</p>
+<pre><code>Characters.addPack("clinic", { ar: "عيادة", en: "Clinic" }, {
+  ar: ["الدور على مين؟", "اتفضل استريح"],
+  en: ["Who is next?", "Please have a seat"]
+});
+Characters.addRole("nurse", {
+  pack: "clinic", ar: "الممرضة", en: "Nurse",
+  body: "coat", shirt: "#8fd0c8", hair: "bun", hairColor: "#3a241a", lashes: true,
+  gear: ["badge"], hold: "papers", voice: 240
+});</code></pre>
+<p>عشان تظهر في صفحة المولّد كمان، اكتبها في ملف <code>characters.js</code> جوّه <code>ROLES</code> و<code>PACKS</code>، والكلام بتاعها جوّه <code>SAY</code>.</p>
+<p>القطع اللي تركّب منها:</p>
+<div class="wide"><table id="parts"></table></div>
+
+<h2>السيناريوهات</h2>
+<div class="wide"><table id="scenes"></table></div>
+
+<h2>الشخصيات</h2>
+<div id="people"></div>
+
+<h2>مشاكل ممكن تقابلك</h2>
+<ul>
+  <li><b>المشهد مش ظاهر:</b> المكان مالوش ارتفاع، أو مسار <code>characters.js</code> غلط.</li>
+  <li><b>واقفين ما بيتحرّكوش:</b> الجهاز متظبط على «تقليل الحركة». فيه زرار تشغيل على المشهد، أو اكتب <code>motion: "always"</code>.</li>
+  <li><b>مفيش صوت:</b> المتصفح مستني أول دوسة من الزائر.</li>
+  <li><b>سيناريو ما بيطلعش:</b> بعضهم محتاج شخصين، و«تكسير العنوان» محتاج <code>title</code>.</li>
+  <li><b>المشهد واقف وهو بره الشاشة:</b> ده مقصود، عشان ما يتقّلش على الجهاز. بيكمّل أول ما يظهر.</li>
+</ul>
+<h2>الترخيص</h2>
+<p>مجاني برخصة MIT: استخدمه وعدّل فيه وحطّه في شغل بفلوس. المطلوب بس إن سطر الترخيص يفضل جوّه <code>characters.js</code>. خطوط Cairo وGeist ليها رخصة OFL الموجودة في فولدر <code>fonts</code>، وشعار OnTrack مش داخل في الترخيص. الكود على <a href="https://github.com/OnTrack-Development/web-characters">GitHub</a>.</p>
+
+<script src="characters.js"></script>
+<script>
+  const C = Characters, put = (id, html) => { document.getElementById(id).innerHTML = html; }, code = (x) => `<code>${x}</code>`;
+  put("kinds", Object.keys(C.animals).map(code).join("، ")); put("places", Object.entries(C.places).map(([k, p]) => `${code(k)} ${p.ar}`).join("، "));
+  put("deeds", Object.entries(C.deeds).map(([k, d]) => `<tr><td>${code(k)}</td><td>${d.ar}</td></tr>`).join(""));
+  put("parts", Object.entries(C.parts).map(([k, l]) => `<tr><td>${code(k)}</td><td>${l.map(code).join(" ")}</td></tr>`).join(""));
+  put("scenes", `<tr><th>الاسم</th><th>بيحصل إيه</th><th>أقل عدد ناس</th></tr>${Object.entries(C.scenes).map(([k, s]) => `<tr><td>${code(k)}</td><td>${s.ar}</td><td>${s.people}</td></tr>`).join("")}`);
+  put("people", Object.entries(C.packs).map(([id, p]) => `<h3>${p.ar}</h3>${id === "random" ? "<p>اكتب <code>{ role: \"random\", seed: 7 }</code>. كل رقم بيطلّع شخص مختلف، ونفس الرقم بيطلّع نفس الشخص دايمًا.</p>" : ""}<div class="faces">${id === "random" ? [1, 2, 3, 4, 5, 6].map((s) => `<div>${C.draw({ role: "random", seed: s })}${code(`seed: ${s}`)}</div>`).join("") : Object.entries(C.roles).filter(([, r]) => r.pack === id).map(([k, r]) => `<div>${C.draw(k)}${r.ar}<br>${code(k)}</div>`).join("")}</div>`).join(""));
+</script>
+</body>
+</html>
