@@ -4,7 +4,7 @@ Cartoon people, animals and scenes for any web page. One JavaScript file, no lib
 
 ![A translator, a chef, a doctor, their friends, a few animals and an alien in a garden](preview.png)
 
-[بالعربي](#بالعربي)
+**[Try the generator](https://ontrack-development.github.io/web-characters/)** · [Example](https://ontrack-development.github.io/web-characters/example.html) · [بالعربي](#بالعربي)
 
 ## What is in it
 
@@ -52,7 +52,7 @@ If your site does not allow scripts inside the page, put the settings in the tag
 
 ## Make the settings without code
 
-Download the repository and open `index.html` with a double click. When you like the scene, copy the code or download it as one ready page. The generator and `guide.html` (every setting, scene, character and part) are in Arabic.
+Open the [generator](https://ontrack-development.github.io/web-characters/), or download the repository and open `index.html` with a double click. When you like the scene, copy the code or download it as one ready page. The generator and `guide.html` (every setting, scene, character and part) are in Arabic.
 
 ## Good to know
 
@@ -81,6 +81,8 @@ The Cairo and Geist fonts have their own licence, the SIL Open Font License ([Ca
 <div dir="rtl">
 
 شخصيات كرتون وحيوانات ومشاهد لأي صفحة ويب. ملف JavaScript واحد، من غير مكتبات، وبيتكلموا مصري وإنجليزي.
+
+**[جرّب المولّد من هنا](https://ontrack-development.github.io/web-characters/)** من غير ما تنزّل حاجة. ولو عاوزه على جهازك:
 
 1. نزّل الريبو من زرار Code ثم Download ZIP، وفك الضغط.
 2. افتح `index.html` بدوستين، واختار الشخصيات والسيناريو والشكل.
